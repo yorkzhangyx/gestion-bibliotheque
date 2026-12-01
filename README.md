@@ -1,46 +1,74 @@
-# Gestion de bibliotheque — application en ligne de commande
+# Gestion de bibliothèque — application en ligne de commande
 
-Projet realise dans le cadre du TP « Utiliser GitHub pour gerer et suivre un projet
-informatique ».
+Projet réalisé dans le cadre du TP **« Utiliser GitHub pour gérer et suivre un projet
+informatique »**.
+
+[![Tests](https://img.shields.io/badge/tests-24%20%2F%2024-brightgreen)](#tests)
+[![Node](https://img.shields.io/badge/node-%E2%89%A520-brightgreen)](#technologies-utilisées)
+[![Dépendances](https://img.shields.io/badge/d%C3%A9pendances-0-blue)](#technologies-utilisées)
+
+---
 
 ## Contexte
 
-Une petite bibliotheque de quartier gere son fonds documentaire dans un cahier
-papier : les prets ne sont pas traces et il est impossible de savoir rapidement
-quels ouvrages sont disponibles. Ce projet propose un outil en ligne de commande,
-leger et sans dependance, permettant de tenir ce catalogue a jour et de suivre
-les emprunts.
+Une petite bibliothèque de quartier gère son fonds documentaire dans un cahier papier :
+les prêts ne sont pas tracés et il est impossible de savoir rapidement quels ouvrages
+sont disponibles. Ce projet propose un outil en ligne de commande, léger et sans
+dépendance, permettant de tenir ce catalogue à jour et de suivre les emprunts.
+
+Le projet sert aussi de support concret à la mise en pratique de Git et GitHub :
+chaque étape de développement correspond à un commit identifiable.
 
 ## Objectifs
 
-- Centraliser le catalogue (titre, auteur, annee, ISBN) dans un fichier unique.
-- Connaitre a tout moment la disponibilite de chaque ouvrage.
-- Enregistrer les emprunts et les retours avec le nom de l'emprunteur.
-- Retrouver un ouvrage par une recherche libre (titre, auteur, ISBN).
-- Offrir des statistiques simples sur l'etat du fonds.
+- **Centraliser** le catalogue (titre, auteur, année, ISBN) dans un fichier unique.
+- **Connaître à tout moment** la disponibilité de chaque ouvrage.
+- **Tracer les prêts** : qui a emprunté quoi, et depuis quand.
+- **Retrouver un ouvrage** par une recherche libre (titre, auteur, ISBN), insensible
+  à la casse et aux accents.
+- **Obtenir des statistiques** simples sur l'état du fonds.
+- **Garantir l'intégrité des données** : validation des saisies, refus des doublons,
+  écriture atomique du fichier de sauvegarde.
 
-## Fonctionnalites (avancement)
+## Fonctionnalités réalisées
 
-- [ ] Modele de donnees `Livre` et validation des saisies
-- [ ] Persistance JSON du catalogue
-- [ ] Operations metier : ajout, liste, recherche, emprunt, retour, statistiques
-- [ ] Interface en ligne de commande
-- [ ] Tests automatises
-
-## Technologies utilisees
-
-| Element | Choix |
+| Commande | Description |
 |---|---|
-| Langage | JavaScript (ES modules) |
-| Execution | Node.js 20+ |
-| Persistance | Fichier JSON local (atomic write) |
-| Tests | `node:test` + `node:assert` (bibliotheque standard) |
-| Dependances | Aucune |
+| `ajouter` | Ajoute un ouvrage avec validation (titre, auteur, année, ISBN optionnel) et refus des doublons d'ISBN |
+| `lister` | Affiche le catalogue sous forme de tableau, avec filtre `--disponibles` / `--empruntes` |
+| `rechercher` | Recherche libre sur le titre, l'auteur et l'ISBN, sans tenir compte de la casse ni des accents |
+| `emprunter` | Enregistre un prêt avec le nom de l'emprunteur et horodate l'opération |
+| `rendre` | Enregistre le retour et remet l'ouvrage à disposition |
+| `stats` | Nombre d'ouvrages, de disponibles, d'empruntés et d'auteurs distincts |
+| `aide` | Affiche l'aide et la liste des commandes |
+
+Détails d'implémentation :
+
+- **Validation stricte** : titre et auteur obligatoires, année entière comprise entre
+  1400 et l'année courante + 1, ISBN à 10 ou 13 chiffres (tirets acceptés).
+- **Identifiants courts** : chaque ouvrage reçoit un UUID ; les commandes acceptent un
+  préfixe de 8 caractères, plus lisible qu'un identifiant complet.
+- **Persistance atomique** : écriture dans un fichier `.tmp` puis renommage, afin de ne
+  jamais laisser un JSON tronqué en cas d'interruption.
+- **Messages d'erreur explicites** : chaque refus métier explique la règle enfreinte.
+
+## Technologies utilisées
+
+| Élément | Choix | Pourquoi |
+|---|---|---|
+| Langage | JavaScript (ES modules) | Aucune compilation, lisible, adapté à un TP |
+| Exécution | Node.js 20 ou plus | Runtime unique, déjà disponible sur les postes du lycée |
+| Persistance | Fichier JSON local | Suffisant pour un fonds de quelques milliers d'ouvrages, zéro installation |
+| Tests | `node:test` + `node:assert` | Bibliothèque standard : pas de dépendance externe |
+| Interface | Ligne de commande | Léger, scriptable, sans interface graphique à maintenir |
+| Versionnage | Git + GitHub | Suivi de l'évolution, historique et collaboration |
+
+**Aucune dépendance externe** : le projet ne nécessite pas de `npm install`.
 
 ## Installation
 
 ```bash
-git clone <url-du-depot>
+git clone https://github.com/<utilisateur>/gestion-bibliotheque.git
 cd gestion-bibliotheque
 node --version   # doit afficher v20 ou plus
 ```
@@ -48,11 +76,108 @@ node --version   # doit afficher v20 ou plus
 ## Utilisation
 
 ```bash
-node bin/biblio.js aide
+# Ajouter un ouvrage
+node bin/biblio.js ajouter --titre "Le Petit Prince" \
+  --auteur "Antoine de Saint-Exupery" --annee 1943 --isbn 978-2-07-061275-8
+
+# Consulter le catalogue
+node bin/biblio.js lister
+node bin/biblio.js lister --disponibles
+
+# Rechercher
+node bin/biblio.js rechercher hugo
+
+# Prêter puis récupérer un ouvrage
+node bin/biblio.js emprunter a47b1dfc --par "Marie"
+node bin/biblio.js rendre a47b1dfc
+
+# Statistiques
+node bin/biblio.js stats
 ```
+
+Exemple de sortie :
+
+```text
+$ node bin/biblio.js lister
+  ID        Titre            Auteur                  Annee  Statut      Emprunte par
+  --------  ---------------  ----------------------  -----  ----------  ------------
+  8ed6dae1  Le Petit Prince  Antoine de Saint-Ex...  1943   disponible  -
+  a47b1dfc  1984             George Orwell           1949   emprunte    Marie
+
+  2 ouvrage(s) affiche(s).
+```
+
+## Structure du projet
+
+```text
+gestion-bibliotheque/
+├── bin/
+│   └── biblio.js            # point d'entrée (shebang)
+├── src/
+│   ├── livre.js             # modèle Livre + validation
+│   ├── store.js             # persistance JSON atomique
+│   ├── bibliotheque.js      # règles métier (prêt, retour, recherche, stats)
+│   └── cli.js               # analyse des arguments et affichage
+├── test/
+│   ├── livre.test.js
+│   ├── bibliotheque.test.js
+│   └── cli.test.js
+├── data/                    # catalogue généré (ignoré par Git)
+├── docs/
+│   └── historique-commits.png
+├── .gitignore
+├── package.json
+└── README.md
+```
+
+Le code est séparé en couches : le modèle ne connaît pas le stockage, la logique métier
+ne connaît pas la ligne de commande. Cette séparation rend chaque couche testable
+isolément.
 
 ## Tests
 
 ```bash
 npm test
 ```
+
+```text
+ℹ tests 24
+ℹ pass 24
+ℹ fail 0
+```
+
+Les tests couvrent : validation du modèle, normalisation de l'ISBN, persistance et
+relecture, refus des doublons, filtres de liste, recherche insensible aux accents,
+cycle emprunt/retour, cas d'erreur (double prêt, nom vide, retour impossible) et
+analyse des arguments du CLI.
+
+## Historique des commits
+
+![Historique des commits](docs/historique-commits.png)
+
+Le développement a été découpé en étapes, chacune avec un message de commit explicite :
+
+1. `chore` — initialisation du dépôt et de la structure
+2. `feat` — modèle `Livre` et validation
+3. `feat` — persistance JSON avec écriture atomique
+4. `feat` — opérations métier
+5. `feat` — interface en ligne de commande
+6. `test` — couverture des règles métier
+7. `docs` — documentation finale
+
+## Démarche Git
+
+- Une branche `main` unique, des commits petits et thématiques.
+- Messages au format `type: description` (`feat`, `test`, `docs`, `chore`).
+- Chaque commit laisse le projet dans un état cohérent (les tests passent).
+
+## Pistes d'amélioration
+
+- Export CSV du catalogue.
+- Date de retour prévue et alerte de retard.
+- Gestion de plusieurs exemplaires d'un même ouvrage.
+- Import depuis un fichier CSV existant.
+
+## Auteur
+
+Projet de TP — *Gestion de bibliothèque*.
