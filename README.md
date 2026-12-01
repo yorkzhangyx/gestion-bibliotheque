@@ -68,7 +68,7 @@ Détails d'implémentation :
 ## Installation
 
 ```bash
-git clone https://github.com/<utilisateur>/gestion-bibliotheque.git
+git clone https://github.com/yorkzhangyx/gestion-bibliotheque.git
 cd gestion-bibliotheque
 node --version   # doit afficher v20 ou plus
 ```
@@ -188,4 +188,4 @@ Le développement a été découpé en étapes, chacune avec un message de commi
 
 ## Auteur
 
-Projet de TP — *Gestion de bibliothèque*.
+Projet de TP — *Gestion de bibliothèque* — [@yorkzhangyx](https://github.com/yorkzhangyx)
