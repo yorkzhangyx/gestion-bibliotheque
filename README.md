@@ -153,7 +153,13 @@ analyse des arguments du CLI.
 
 ## Historique des commits
 
-![Historique des commits](docs/historique-commits.png)
+Vue GitHub du dépôt : <https://github.com/yorkzhangyx/gestion-bibliotheque/commits/main>
+
+![Historique des commits sur GitHub](docs/historique-github.png)
+
+Capture équivalente en terminal (`git log --graph --oneline --decorate --all`) :
+
+![Historique des commits en terminal](docs/historique-commits.png)
 
 Le développement a été découpé en étapes, chacune avec un message de commit explicite :
 
@@ -164,12 +170,14 @@ Le développement a été découpé en étapes, chacune avec un message de commi
 5. `feat` — interface en ligne de commande
 6. `test` — couverture des règles métier
 7. `docs` — documentation finale
+8. `docs` — capture de l'historique des commits
 
 ## Démarche Git
 
 - Une branche `main` unique, des commits petits et thématiques.
 - Messages au format `type: description` (`feat`, `test`, `docs`, `chore`).
 - Chaque commit laisse le projet dans un état cohérent (les tests passent).
+- Dépôt distant : `origin` → <https://github.com/yorkzhangyx/gestion-bibliotheque.git>
 
 ## Pistes d'amélioration
 
