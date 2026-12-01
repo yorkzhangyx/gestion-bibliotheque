@@ -1,0 +1,69 @@
+VARIABLES
+  i EST_DU_TYPE NOMBRE
+  nb EST_DU_TYPE NOMBRE
+  trouve EST_DU_TYPE NOMBRE
+  dispo EST_DU_TYPE NOMBRE
+  critere EST_DU_TYPE CHAINE
+  titre EST_DU_TYPE TABLEAU
+  auteur EST_DU_TYPE TABLEAU
+  annee EST_DU_TYPE TABLEAU
+  statut EST_DU_TYPE TABLEAU
+
+DEBUT_ALGORITHME
+  nb PREND_LA_VALEUR 4
+
+  titre[1] PREND_LA_VALEUR "Le Petit Prince"
+  auteur[1] PREND_LA_VALEUR "Saint-Exupery"
+  annee[1] PREND_LA_VALEUR 1943
+  statut[1] PREND_LA_VALEUR 1
+
+  titre[2] PREND_LA_VALEUR "1984"
+  auteur[2] PREND_LA_VALEUR "George Orwell"
+  annee[2] PREND_LA_VALEUR 1949
+  statut[2] PREND_LA_VALEUR 2
+
+  titre[3] PREND_LA_VALEUR "Les Miserables"
+  auteur[3] PREND_LA_VALEUR "Victor Hugo"
+  annee[3] PREND_LA_VALEUR 1862
+  statut[3] PREND_LA_VALEUR 1
+
+  titre[4] PREND_LA_VALEUR "Dune"
+  auteur[4] PREND_LA_VALEUR "Frank Herbert"
+  annee[4] PREND_LA_VALEUR 1965
+  statut[4] PREND_LA_VALEUR 2
+
+  AFFICHER "Catalogue de demonstration : " + convch(nb) + " ouvrages."
+  AFFICHER "Texte recherche (titre ou auteur) :"
+  LIRE critere
+
+  trouve PREND_LA_VALEUR 0
+  POUR i ALLANT_DE 1 A nb FAIRE
+    SI position(titre[i], critere) > 0 OU position(auteur[i], critere) > 0 ALORS
+      trouve PREND_LA_VALEUR trouve + 1
+      SI statut[i] = 1 ALORS
+        AFFICHER convch(i) + ". " + titre[i] + " - " + auteur[i] + " [disponible]"
+      SINON
+        AFFICHER convch(i) + ". " + titre[i] + " - " + auteur[i] + " [emprunte]"
+      FIN_SI
+    FIN_SI
+  FIN_POUR
+
+  SI trouve = 0 ALORS
+    AFFICHER "Aucun ouvrage ne correspond a la recherche."
+  SINON
+    AFFICHER convch(trouve) + " resultat(s) pour la recherche \"" + critere + "\"."
+  FIN_SI
+
+  dispo PREND_LA_VALEUR 0
+  POUR i ALLANT_DE 1 A nb FAIRE
+    SI statut[i] = 1 ALORS
+      dispo PREND_LA_VALEUR dispo + 1
+    FIN_SI
+  FIN_POUR
+
+  AFFICHER "--------------------------------------"
+  AFFICHER "Statistiques du fonds"
+  AFFICHER "Ouvrages total      : " + convch(nb)
+  AFFICHER "Ouvrages disponibles: " + convch(dispo)
+  AFFICHER "Ouvrages empruntes  : " + convch(nb - dispo)
+FIN_ALGORITHME

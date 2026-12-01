@@ -117,7 +117,10 @@ gestion-bibliotheque/
 │   ├── livre.js             # modèle Livre + validation
 │   ├── store.js             # persistance JSON atomique
 │   ├── bibliotheque.js      # règles métier (prêt, retour, recherche, stats)
-│   └── cli.js               # analyse des arguments et affichage
+│   ├── cli.js               # analyse des arguments et affichage
+│   └── algo/                # version algorithmique (AlgoBox)
+│       ├── gestion_bibliotheque.algo
+│       └── recherche_et_statistiques.algo
 ├── test/
 │   ├── livre.test.js
 │   ├── bibliotheque.test.js
@@ -150,6 +153,28 @@ Les tests couvrent : validation du modèle, normalisation de l'ISBN, persistance
 relecture, refus des doublons, filtres de liste, recherche insensible aux accents,
 cycle emprunt/retour, cas d'erreur (double prêt, nom vide, retour impossible) et
 analyse des arguments du CLI.
+
+## Version AlgoBox (sources `.algo`)
+
+Le dossier `src/algo/` contient la même logique métier écrite en **langage
+algorithmique (AlgoBox)**, conformément au format de rendu demandé :
+
+| Fichier | Contenu |
+|---|---|
+| `gestion_bibliotheque.algo` | Programme complet : menu, ajout, liste, recherche, emprunt, retour, statistiques (tableaux parallèles, 100 ouvrages maximum) |
+| `recherche_et_statistiques.algo` | Algorithme autonome sur un catalogue de démonstration : recherche par titre/auteur et calcul des statistiques |
+
+**Comment ouvrir et exécuter :**
+
+1. Télécharger AlgoBox (<https://www.algo-box.com>) et le lancer.
+2. `Fichier → Ouvrir` puis choisir le fichier `.algo` (ou glisser-déposer le fichier
+   dans la fenêtre).
+3. Cliquer sur **Exécuter** (bouton ▶ ou touche `F9`) : le programme se déroule dans
+   la console intégrée, les `LIRE` attendent une saisie au clavier.
+
+Le programme utilise uniquement les constructions de base du langage : `VARIABLES`,
+`TABLEAU`, `LIRE`, `AFFICHER`, `SI / SINON`, `POUR`, `TANT_QUE`, `convch` et
+`position` — aucune fonction avancée n'est nécessaire.
 
 ## Historique des commits
 
