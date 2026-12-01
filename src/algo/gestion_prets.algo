@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Algo>
+    <description texte="Statistiques des prets d&#x27;un fonds documentaire." courant="AFFICHER sansPret"/>
+    <fonction fctcode="" fctetat="inactif"/>
+    <repere repetat="inactif" repcode="-10#10#-10#10#2#2"/>
+    <item algoitem="VARIABLES" code="100#declarationsvariables">
+        <item algoitem="nbLivres EST_DU_TYPE NOMBRE" code="1#NOMBRE#nbLivres"/>
+        <item algoitem="i EST_DU_TYPE NOMBRE" code="1#NOMBRE#i"/>
+        <item algoitem="prets EST_DU_TYPE NOMBRE" code="1#NOMBRE#prets"/>
+        <item algoitem="total EST_DU_TYPE NOMBRE" code="1#NOMBRE#total"/>
+        <item algoitem="maximum EST_DU_TYPE NOMBRE" code="1#NOMBRE#maximum"/>
+        <item algoitem="sansPret EST_DU_TYPE NOMBRE" code="1#NOMBRE#sansPret"/>
+        <item algoitem="moyenne EST_DU_TYPE NOMBRE" code="1#NOMBRE#moyenne"/>
+        <item algoitem="titre EST_DU_TYPE CHAINE" code="1#CHAINE#titre"/>
+    </item>
+    <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo">
+        <item algoitem="AFFICHER &quot;Gestion des prets - version algorithmique&quot;" code="4#Gestion des prets - version algorithmique#1"/>
+        <item algoitem="AFFICHER &quot;Nombre d&#x27;ouvrages du fonds :&quot;" code="4#Nombre d&#x27;ouvrages du fonds :#1"/>
+        <item algoitem="LIRE nbLivres" code="2#nbLivres#pasliste"/>
+        <item algoitem="SI (nbLivres &lt;= 0) ALORS" code="6#nbLivres &lt;= 0">
+            <item algoitem="DEBUT_SI" code="7#debutsi"/>
+            <item algoitem="AFFICHER &quot;Le fonds doit contenir au moins un ouvrage.&quot;" code="4#Le fonds doit contenir au moins un ouvrage.#1"/>
+            <item algoitem="FIN_SI" code="8#finsi"/>
+            <item algoitem="SINON" code="9#sinon">
+                <item algoitem="DEBUT_SINON" code="10#debutsinon"/>
+                <item algoitem="total PREND_LA_VALEUR 0" code="5#total#0#pasliste"/>
+                <item algoitem="maximum PREND_LA_VALEUR 0" code="5#maximum#0#pasliste"/>
+                <item algoitem="sansPret PREND_LA_VALEUR 0" code="5#sansPret#0#pasliste"/>
+                <item algoitem="POUR i ALLANT_DE 1 A nbLivres" code="12#i#1#nbLivres">
+                    <item algoitem="DEBUT_POUR" code="13#debutpour"/>
+                    <item algoitem="AFFICHER &quot;Titre de l&#x27;ouvrage :&quot;" code="4#Titre de l&#x27;ouvrage :#1"/>
+                    <item algoitem="LIRE titre" code="2#titre#pasliste"/>
+                    <item algoitem="TANT_QUE (titre.length &lt; 1) FAIRE" code="15#titre.length &lt; 1">
+                        <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque"/>
+                        <item algoitem="AFFICHER &quot;Le titre est obligatoire. Saisissez-le a nouveau :&quot;" code="4#Le titre est obligatoire. Saisissez-le a nouveau :#1"/>
+                        <item algoitem="LIRE titre" code="2#titre#pasliste"/>
+                        <item algoitem="FIN_TANT_QUE" code="17#fintantque"/>
+                    </item>
+                    <item algoitem="AFFICHER &quot;Nombre de prets pour cet ouvrage :&quot;" code="4#Nombre de prets pour cet ouvrage :#1"/>
+                    <item algoitem="LIRE prets" code="2#prets#pasliste"/>
+                    <item algoitem="SI (prets &lt; 0) ALORS" code="6#prets &lt; 0">
+                        <item algoitem="DEBUT_SI" code="7#debutsi"/>
+                        <item algoitem="prets PREND_LA_VALEUR 0" code="5#prets#0#pasliste"/>
+                        <item algoitem="FIN_SI" code="8#finsi"/>
+                    </item>
+                    <item algoitem="total PREND_LA_VALEUR total + prets" code="5#total#total + prets#pasliste"/>
+                    <item algoitem="SI (prets &gt; maximum) ALORS" code="6#prets &gt; maximum">
+                        <item algoitem="DEBUT_SI" code="7#debutsi"/>
+                        <item algoitem="maximum PREND_LA_VALEUR prets" code="5#maximum#prets#pasliste"/>
+                        <item algoitem="FIN_SI" code="8#finsi"/>
+                    </item>
+                    <item algoitem="SI (prets &lt; 1) ALORS" code="6#prets &lt; 1">
+                        <item algoitem="DEBUT_SI" code="7#debutsi"/>
+                        <item algoitem="sansPret PREND_LA_VALEUR sansPret + 1" code="5#sansPret#sansPret + 1#pasliste"/>
+                        <item algoitem="FIN_SI" code="8#finsi"/>
+                    </item>
+                    <item algoitem="AFFICHER &quot;Ouvrage enregistre.&quot;" code="4#Ouvrage enregistre.#1"/>
+                    <item algoitem="FIN_POUR" code="14#finpour"/>
+                </item>
+                <item algoitem="moyenne PREND_LA_VALEUR total / nbLivres" code="5#moyenne#total / nbLivres#pasliste"/>
+                <item algoitem="AFFICHER &quot;--- Statistiques du fonds ---&quot;" code="4#--- Statistiques du fonds ---#1"/>
+                <item algoitem="AFFICHER &quot;Ouvrages :&quot;" code="4#Ouvrages :#1"/>
+                <item algoitem="AFFICHER nbLivres" code="3#nbLivres#1#pasliste"/>
+                <item algoitem="AFFICHER &quot;Total des prets :&quot;" code="4#Total des prets :#1"/>
+                <item algoitem="AFFICHER total" code="3#total#1#pasliste"/>
+                <item algoitem="AFFICHER &quot;Moyenne par ouvrage :&quot;" code="4#Moyenne par ouvrage :#1"/>
+                <item algoitem="AFFICHER moyenne" code="3#moyenne#1#pasliste"/>
+                <item algoitem="AFFICHER &quot;Maximum de prets :&quot;" code="4#Maximum de prets :#1"/>
+                <item algoitem="AFFICHER maximum" code="3#maximum#1#pasliste"/>
+                <item algoitem="AFFICHER &quot;Ouvrages jamais empruntes :&quot;" code="4#Ouvrages jamais empruntes :#1"/>
+                <item algoitem="AFFICHER sansPret" code="3#sansPret#1#pasliste"/>
+                <item algoitem="FIN_SINON" code="11#finsinon"/>
+            </item>
+        </item>
+    </item>
+    <item algoitem="FIN_ALGORITHME" code="102#finalgo"/>
+</Algo>

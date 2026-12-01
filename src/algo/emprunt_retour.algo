@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Algo>
+    <description texte="Suivi des emprunts et retours d&#x27;un ouvrage." courant="AFFICHER &quot;Fin de la gestion des emprunts.&quot;"/>
+    <fonction fctcode="" fctetat="inactif"/>
+    <repere repetat="inactif" repcode="-10#10#-10#10#2#2"/>
+    <item algoitem="VARIABLES" code="100#declarationsvariables">
+        <item algoitem="etat EST_DU_TYPE NOMBRE" code="1#NOMBRE#etat"/>
+        <item algoitem="choix EST_DU_TYPE NOMBRE" code="1#NOMBRE#choix"/>
+        <item algoitem="nbEmprunts EST_DU_TYPE NOMBRE" code="1#NOMBRE#nbEmprunts"/>
+        <item algoitem="emprunteur EST_DU_TYPE CHAINE" code="1#CHAINE#emprunteur"/>
+        <item algoitem="nomCourant EST_DU_TYPE CHAINE" code="1#CHAINE#nomCourant"/>
+    </item>
+    <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo">
+        <item algoitem="etat PREND_LA_VALEUR 0" code="5#etat#0#pasliste"/>
+        <item algoitem="nbEmprunts PREND_LA_VALEUR 0" code="5#nbEmprunts#0#pasliste"/>
+        <item algoitem="choix PREND_LA_VALEUR -1" code="5#choix#-1#pasliste"/>
+        <item algoitem="TANT_QUE (choix != 0) FAIRE" code="15#choix != 0">
+            <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque"/>
+            <item algoitem="AFFICHER &quot;--- Gestion des emprunts ---&quot;" code="4#--- Gestion des emprunts ---#1"/>
+            <item algoitem="AFFICHER &quot;1 : emprunter   2 : rendre   3 : etat   0 : quitter&quot;" code="4#1 : emprunter   2 : rendre   3 : etat   0 : quitter#1"/>
+            <item algoitem="LIRE choix" code="2#choix#pasliste"/>
+            <item algoitem="SI (choix == 1 ET etat == 1) ALORS" code="6#choix == 1 ET etat == 1">
+                <item algoitem="DEBUT_SI" code="7#debutsi"/>
+                <item algoitem="AFFICHER &quot;Deja emprunte par :&quot;" code="4#Deja emprunte par :#1"/>
+                <item algoitem="AFFICHER nomCourant" code="3#nomCourant#1#pasliste"/>
+                <item algoitem="FIN_SI" code="8#finsi"/>
+            </item>
+            <item algoitem="SI (choix == 1 ET etat == 0) ALORS" code="6#choix == 1 ET etat == 0">
+                <item algoitem="DEBUT_SI" code="7#debutsi"/>
+                <item algoitem="AFFICHER &quot;Nom de l&#x27;emprunteur :&quot;" code="4#Nom de l&#x27;emprunteur :#1"/>
+                <item algoitem="LIRE emprunteur" code="2#emprunteur#pasliste"/>
+                <item algoitem="SI (emprunteur.length &lt; 1) ALORS" code="6#emprunteur.length &lt; 1">
+                    <item algoitem="DEBUT_SI" code="7#debutsi"/>
+                    <item algoitem="AFFICHER &quot;Le nom est obligatoire : emprunt refuse.&quot;" code="4#Le nom est obligatoire : emprunt refuse.#1"/>
+                    <item algoitem="FIN_SI" code="8#finsi"/>
+                    <item algoitem="SINON" code="9#sinon">
+                        <item algoitem="DEBUT_SINON" code="10#debutsinon"/>
+                        <item algoitem="etat PREND_LA_VALEUR 1" code="5#etat#1#pasliste"/>
+                        <item algoitem="nomCourant PREND_LA_VALEUR emprunteur" code="5#nomCourant#emprunteur#pasliste"/>
+                        <item algoitem="nbEmprunts PREND_LA_VALEUR nbEmprunts + 1" code="5#nbEmprunts#nbEmprunts + 1#pasliste"/>
+                        <item algoitem="AFFICHER &quot;Emprunt enregistre.&quot;" code="4#Emprunt enregistre.#1"/>
+                        <item algoitem="FIN_SINON" code="11#finsinon"/>
+                    </item>
+                </item>
+                <item algoitem="FIN_SI" code="8#finsi"/>
+            </item>
+            <item algoitem="SI (choix == 2 ET etat == 1) ALORS" code="6#choix == 2 ET etat == 1">
+                <item algoitem="DEBUT_SI" code="7#debutsi"/>
+                <item algoitem="etat PREND_LA_VALEUR 0" code="5#etat#0#pasliste"/>
+                <item algoitem="nomCourant PREND_LA_VALEUR &quot;&quot;" code="5#nomCourant#&quot;&quot;#pasliste"/>
+                <item algoitem="AFFICHER &quot;Retour enregistre : l&#x27;ouvrage est disponible.&quot;" code="4#Retour enregistre : l&#x27;ouvrage est disponible.#1"/>
+                <item algoitem="FIN_SI" code="8#finsi"/>
+            </item>
+            <item algoitem="SI (choix == 2 ET etat == 0) ALORS" code="6#choix == 2 ET etat == 0">
+                <item algoitem="DEBUT_SI" code="7#debutsi"/>
+                <item algoitem="AFFICHER &quot;Cet ouvrage n&#x27;est pas emprunte.&quot;" code="4#Cet ouvrage n&#x27;est pas emprunte.#1"/>
+                <item algoitem="FIN_SI" code="8#finsi"/>
+            </item>
+            <item algoitem="SI (choix == 3) ALORS" code="6#choix == 3">
+                <item algoitem="DEBUT_SI" code="7#debutsi"/>
+                <item algoitem="AFFICHER &quot;Etat (0 = disponible, 1 = emprunte) :&quot;" code="4#Etat (0 = disponible, 1 = emprunte) :#1"/>
+                <item algoitem="AFFICHER etat" code="3#etat#1#pasliste"/>
+                <item algoitem="AFFICHER &quot;Nombre d&#x27;emprunts enregistres :&quot;" code="4#Nombre d&#x27;emprunts enregistres :#1"/>
+                <item algoitem="AFFICHER nbEmprunts" code="3#nbEmprunts#1#pasliste"/>
+                <item algoitem="FIN_SI" code="8#finsi"/>
+            </item>
+            <item algoitem="FIN_TANT_QUE" code="17#fintantque"/>
+        </item>
+        <item algoitem="AFFICHER &quot;Fin de la gestion des emprunts.&quot;" code="4#Fin de la gestion des emprunts.#1"/>
+    </item>
+    <item algoitem="FIN_ALGORITHME" code="102#finalgo"/>
+</Algo>

@@ -119,8 +119,8 @@ gestion-bibliotheque/
 │   ├── bibliotheque.js      # règles métier (prêt, retour, recherche, stats)
 │   ├── cli.js               # analyse des arguments et affichage
 │   └── algo/                # version algorithmique (AlgoBox)
-│       ├── gestion_bibliotheque.algo
-│       └── recherche_et_statistiques.algo
+│       ├── gestion_prets.algo
+│       └── emprunt_retour.algo
 ├── test/
 │   ├── livre.test.js
 │   ├── bibliotheque.test.js
@@ -156,25 +156,29 @@ analyse des arguments du CLI.
 
 ## Version AlgoBox (sources `.algo`)
 
-Le dossier `src/algo/` contient la même logique métier écrite en **langage
-algorithmique (AlgoBox)**, conformément au format de rendu demandé :
+Le dossier `src/algo/` contient deux algorithmes au **format natif d'AlgoBox**
+(fichiers XML `.algo`), conformément au format de rendu demandé :
 
 | Fichier | Contenu |
 |---|---|
-| `gestion_bibliotheque.algo` | Programme complet : menu, ajout, liste, recherche, emprunt, retour, statistiques (tableaux parallèles, 100 ouvrages maximum) |
-| `recherche_et_statistiques.algo` | Algorithme autonome sur un catalogue de démonstration : recherche par titre/auteur et calcul des statistiques |
+| `gestion_prets.algo` | Saisie des ouvrages d'un fonds, contrôle du titre (`titre.length`), total / moyenne / maximum des prêts et comptage des ouvrages jamais empruntés |
+| `emprunt_retour.algo` | Machine à états d'un ouvrage : emprunt, retour, consultation de l'état, refus du double emprunt et du retour impossible |
 
 **Comment ouvrir et exécuter :**
 
-1. Télécharger AlgoBox (<https://www.algo-box.com>) et le lancer.
-2. `Fichier → Ouvrir` puis choisir le fichier `.algo` (ou glisser-déposer le fichier
-   dans la fenêtre).
-3. Cliquer sur **Exécuter** (bouton ▶ ou touche `F9`) : le programme se déroule dans
-   la console intégrée, les `LIRE` attendent une saisie au clavier.
+1. Lancer AlgoBox.
+2. `Fichier → Ouvrir` puis sélectionner le fichier `.algo` (le filtre peut être sur
+   `.alg` : taper le nom complet du fichier dans la zone « Nom du fichier »).
+3. Cliquer sur **Tester** (bouton ▶ de la barre d'outils), puis sur
+   **Lancer Algorithme** dans la fenêtre de test : la console affiche les questions
+   et attend les saisies (`LIRE`).
 
-Le programme utilise uniquement les constructions de base du langage : `VARIABLES`,
-`TABLEAU`, `LIRE`, `AFFICHER`, `SI / SINON`, `POUR`, `TANT_QUE`, `convch` et
-`position` — aucune fonction avancée n'est nécessaire.
+Les deux programmes ont été ouverts et exécutés dans AlgoBox 1.2.0 pour vérification.
+Ils n'utilisent que les types du logiciel (`NOMBRE`, `CHAINE`) et les structures
+`SI / SINON`, `POUR`, `TANT_QUE`, `LIRE`, `AFFICHER` — AlgoBox ne proposant pas de
+tableaux de chaînes, le catalogue complet (titres, auteurs, ISBN) est géré par
+l'application JavaScript, et les algorithmes ci-dessus en reprennent les règles
+calculables.
 
 ## Historique des commits
 
