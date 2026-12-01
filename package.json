@@ -1,0 +1,25 @@
+{
+  "name": "gestion-bibliotheque",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gestionnaire de bibliotheque en ligne de commande - projet TP Git/GitHub",
+  "type": "module",
+  "bin": {
+    "biblio": "./bin/biblio.js"
+  },
+  "scripts": {
+    "start": "node bin/biblio.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "tp",
+    "git",
+    "github",
+    "cli",
+    "bibliotheque"
+  ],
+  "license": "MIT"
+}

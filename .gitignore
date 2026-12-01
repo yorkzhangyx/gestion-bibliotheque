@@ -1,0 +1,11 @@
+# Dependances (aucune dependance externe pour l'instant)
+node_modules/
+
+# Donnees locales generees a l'execution
+data/*.json
+data/*.tmp
+
+# Divers systeme / editeurs
+.DS_Store
+Thumbs.db
+*.log
